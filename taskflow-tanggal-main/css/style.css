@@ -1,0 +1,1180 @@
+/* CSS Variables untuk tema biru modern */
+:root {
+    --primary: #18448b;
+    --primary-light: #dbeafe;
+    --primary-dark: #f6c31b;
+    --secondary: #768394;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --light: #f8fafc;
+    --dark: #1e293b;
+    --gray: #94a3b8;
+    --gray-light: #e2e8f0;
+    --white: #ffffff;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: all 0.3s ease;
+}
+/* Date Indicator Styles */
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.date-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-light);
+}
+
+.current-date {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Date Picker Modal */
+.date-picker-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.date-picker-content {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    width: 320px;
+    max-width: 90vw;
+}
+
+.date-picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.date-picker-header h3 {
+    margin: 0;
+    color: var(--dark);
+}
+
+.date-picker-body {
+    margin-bottom: 20px;
+}
+
+.date-input-group {
+    margin-bottom: 16px;
+}
+
+.date-input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.date-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+}
+
+.date-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.date-picker-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+
+/* Reset dan Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* Layout Utama */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar - Fixed */
+/* Sidebar - Fixed */
+.sidebar {
+    width: 280px;
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    z-index: 100;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Sidebar Header - Logo di Tengah */
+.sidebar-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
+    justify-content: center; /* Pusatkan horizontal */
+    align-items: center; /* Pusatkan vertikal */
+    min-height: 80px; /* Beri tinggi minimum untuk header */
+}
+
+/* Hapus style logo teks sebelumnya */
+.logo {
+    /* Hapus properti font-size, font-weight, color yang sebelumnya */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Style untuk gambar logo */
+.logo-image {
+    max-width: 140px; /* Sesuaikan ukuran logo */
+    height: auto;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect untuk logo */
+.logo-image:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* Style untuk menu sidebar (tetap sama) */
+.sidebar-menu {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.menu-item {
+    margin: 6px 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--secondary);
+    border-radius: var(--radius);
+    border-left: 4px solid transparent;
+}
+
+.menu-item:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.menu-item.active {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-left-color: var(--primary);
+}
+
+.menu-item i {
+    font-size: 20px;
+}
+
+.menu-dropdown {
+    padding-left: 52px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.menu-dropdown.active {
+    max-height: 200px;
+}
+
+.dropdown-item {
+    padding: 10px 0;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--secondary);
+}
+
+.dropdown-item:hover {
+    color: var(--primary);
+}
+
+.dropdown-item.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--gray-light);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 250px;
+    }
+    
+    .sidebar-header {
+        padding: 20px 15px;
+        min-height: 70px;
+    }
+    
+    .logo-image {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 220px;
+    }
+    
+    .sidebar-header {
+        padding: 16px 12px;
+        min-height: 60px;
+    }
+    
+    .logo-image {
+        max-width: 100px;
+    }
+}
+
+/* Animation untuk logo saat load */
+@keyframes logoFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo-image {
+    animation: logoFadeIn 0.6s ease-out;
+}
+
+
+/*--------------PRO--------------*/
+.pro-card {
+    background: linear-gradient(
+        145deg,
+        #012c6d 0%,      /* biru */
+            /* hijau lembut */
+        #f6d963 100%     /* kuning */
+    );
+    color: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.pro-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.btn-pro {
+    margin-top: 12px;
+    background-color: white;
+    color: #041c42; /* warna biru dari gradien */
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-pro:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/*PROFILE USER SIDEBAR*/
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.user-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-info p {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.copyright {
+    font-size: 12px;
+    color: var(--gray);
+    text-align: center;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-left: 280px;
+    width: calc(100% - 280px);
+}
+
+.page-header {
+    padding: 24px 32px;
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    z-index: 10;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.page-content {
+    flex: 1;
+    padding: 32px;
+    overflow-y: auto;
+}
+
+/* Button Styles */
+.btn {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-light);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-warning {
+    background-color: var(--warning);
+    color: var(--white);
+}
+
+.btn-warning:hover {
+    background-color: #e69500;
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: var(--white);
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius);
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Task Status */
+.task-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-open {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--primary);
+}
+
+.status-completed {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+}
+
+.status-overdue {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+}
+
+.status-submitted {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+}
+
+.status-locked {
+    background-color: rgba(100, 116, 139, 0.1);
+    color: var(--secondary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 240px;
+    }
+    
+    .main-content {
+        margin-left: 240px;
+        width: calc(100% - 240px);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    .sidebar-menu {
+        display: flex;
+        overflow-x: auto;
+        padding: 0;
+    }
+    
+    .menu-item {
+        flex-shrink: 0;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+    }
+    
+    .menu-item.active {
+        border-left: none;
+        border-bottom-color: var(--primary);
+    }
+    
+    .menu-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: var(--shadow);
+        z-index: 10;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: var(--white);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Date Picker Modal */
+.date-picker-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.date-picker-content {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    width: 400px;
+    max-width: 90vw;
+}
+
+.date-picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.date-picker-header h3 {
+    margin: 0;
+    color: var(--dark);
+}
+
+.date-picker-body {
+    margin-bottom: 20px;
+}
+
+.date-input-group {
+    margin-bottom: 16px;
+}
+
+.date-input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.date-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+}
+
+.date-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.quick-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.quick-actions .btn {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.date-picker-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* ============================================= */
+/* MOBILE RESPONSIVE STYLES */
+/* ============================================= */
+
+/* Mobile Header dengan Hamburger Menu */
+.mobile-header {
+    display: none;
+    background-color: var(--white);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mobile-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.mobile-logo {
+    max-width: 120px;
+    height: auto;
+}
+
+.hamburger-menu {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.hamburger-menu:hover {
+    background-color: var(--primary-light);
+}
+
+/* Mobile Sidebar Overlay */
+.mobile-sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1999;
+}
+
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100%;
+    background-color: var(--white);
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+    z-index: 2000;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-sidebar.active {
+    left: 0;
+}
+
+.mobile-sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mobile-sidebar-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--secondary);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: var(--radius-sm);
+}
+
+.mobile-sidebar-close:hover {
+    background-color: var(--gray-light);
+}
+
+/* Main Content Adjustment for Mobile */
+@media (max-width: 768px) {
+    /* Hide desktop sidebar, show mobile header */
+    .sidebar {
+        display: none;
+    }
+    
+    .mobile-header {
+        display: flex;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding-top: 70px; /* Space for fixed mobile header */
+    }
+    
+    .page-header {
+        padding: 16px 20px;
+    }
+    
+    .page-content {
+        padding: 20px;
+    }
+    
+    /* Adjust stats grid for mobile */
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    
+    .stat-card {
+        padding: 20px 16px;
+    }
+    
+    .stat-value {
+        font-size: 24px;
+    }
+    
+    /* Adjust task cards for mobile */
+    .task-card {
+        padding: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .task-info h4 {
+        font-size: 14px;
+    }
+    
+    .task-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    /* Adjust templates grid for mobile */
+    .templates-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .template-card {
+        padding: 20px;
+    }
+    
+    /* Adjust team grid for mobile */
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .team-card {
+        padding: 20px;
+    }
+    
+    /* Adjust forms for mobile */
+    .edit-profile-form,
+    .change-password-form {
+        padding: 20px;
+        margin: 0;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+    
+    /* Adjust profile layout for mobile */
+    .profile-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .profile-actions {
+        flex-direction: column;
+    }
+    
+    .action-cards {
+        gap: 16px;
+    }
+    
+    /* Adjust task detail page for mobile */
+    .task-detail {
+        padding: 20px;
+    }
+    
+    .task-detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .upload-section {
+        padding: 20px;
+    }
+    
+    /* Adjust weekly task cards for mobile */
+    .weekly-task-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 16px;
+    }
+    
+    .weekly-task-right {
+        align-items: flex-start;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .comment-count-section {
+        justify-content: flex-start;
+    }
+    
+    /* Adjust discussion forum for mobile */
+    .team-discussion-section {
+        padding: 20px;
+    }
+    
+    .discussion-preview {
+        padding: 16px;
+    }
+    
+    /* Header content adjustment */
+    .header-content {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+    
+    .date-indicator {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-content {
+        padding: 16px;
+    }
+    
+    .templates-container {
+        padding: 16px;
+    }
+    
+    .upgrade-prompt {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .upgrade-content {
+        text-align: center;
+    }
+    
+    .btn-premium {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Mobile sidebar smaller on very small screens */
+    .mobile-sidebar {
+        width: 100%;
+        left: -100%;
+    }
+    
+    .mobile-sidebar.active {
+        left: 0;
+    }
+    
+    /* Adjust team discussion for very small screens */
+    .discussion-message-full {
+        max-width: 90%;
+    }
+    
+    .discussion-input-full-container {
+        padding: 12px 16px;
+    }
+    
+    .discussion-input-full {
+        padding: 10px 16px;
+    }
+    
+    /* Adjust upgrade steps for mobile */
+    .upgrade-steps {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+    }
+    
+    .upgrade-steps::before {
+        display: none;
+    }
+    
+    .step {
+        flex-direction: row;
+        gap: 12px;
+    }
+    
+    .step-circle {
+        margin-bottom: 0;
+    }
+    
+    /* Payment methods grid adjustment */
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Smooth transitions for mobile elements */
+.mobile-sidebar,
+.mobile-sidebar-overlay {
+    transition: all 0.3s ease;
+}
+
+/* Prevent body scroll when mobile sidebar is open */
+.body-no-scroll {
+    overflow: hidden;
+}
+
+/* Enhanced mobile menu items */
+.mobile-sidebar-menu {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.mobile-menu-item {
+    margin: 4px 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--secondary);
+    border-radius: var(--radius);
+    border-left: 4px solid transparent;
+    font-size: 16px;
+}
+
+.mobile-menu-item:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.mobile-menu-item.active {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-left-color: var(--primary);
+}
+
+.mobile-menu-item i {
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+}
+
+/* Mobile dropdown menu */
+.mobile-menu-dropdown {
+    padding-left: 52px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.mobile-menu-dropdown.active {
+    max-height: 200px;
+}
+
+.mobile-dropdown-item {
+    padding: 12px 0;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+.mobile-dropdown-item:hover {
+    color: var(--primary);
+}
+
+.mobile-dropdown-item.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Mobile footer */
+.mobile-sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--gray-light);
+    margin-top: auto;
+}
+
+/* Mobile PRO card */
+.mobile-pro-card {
+    background: linear-gradient(145deg, #012c6d 0%, #f6d963 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.mobile-pro-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.btn-pro-mobile {
+    margin-top: 12px;
+    background-color: white;
+    color: #041c42;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.btn-pro-mobile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/* ============================================= */
+/* STYLE UNTUK MOBILE QUICK ACTIONS */
+/* ============================================= */
+
+.mobile-quick-actions {
+    margin-top: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--gray-light);
+}
+
+.quick-action-buttons {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 8px 0;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.quick-action-buttons::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+}
+
+.quick-action-buttons .btn {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.quick-action-buttons .btn-outline {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    background-color: transparent;
+}
+
+.quick-action-buttons .btn-outline:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+/* Pastikan tombol logbook juga outline di mobile */
+@media (max-width: 768px) {
+    .mobile-quick-actions {
+        display: block !important;
+    }
+}
+
+/* Sembunyikan quick actions di desktop */
+@media (min-width: 769px) {
+    .mobile-quick-actions {
+        display: none !important;
+    }
+}
